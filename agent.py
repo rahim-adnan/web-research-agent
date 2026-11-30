@@ -20,6 +20,11 @@ load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 MODEL  = "openai/gpt-oss-120b"
 
+# Groq free tier allows 8,000 tokens per minute for this model.
+# Roughly 4 characters = 1 token, so we cap how much text we send.
+MAX_PAGE_CHARS    = 1200   # text kept from each page
+MAX_CONTEXT_CHARS = 8000   # total text sent to the report step
+
 # ── Prompts ──────────────────────────────────────────────────────────────────
 
 PLANNER_SYSTEM = """You are a senior research agent. Your job is to plan web searches.
@@ -126,7 +131,7 @@ def run_agent(
                 collected_context += (
                     f"\n\n--- Source: {r['url']} ---\n"
                     f"Title: {r['title']}\n"
-                    f"{page_text}"
+                    f"{page_text[:MAX_PAGE_CHARS]}"
                 )
                 sources_used.append(r["url"])
 
@@ -164,7 +169,7 @@ def run_agent(
                 collected_context += (
                     f"\n\n--- Source: {r['url']} ---\n"
                     f"Title: {r['title']}\n"
-                    f"{page_text}"
+                    f"{page_text[:MAX_PAGE_CHARS]}"
                 )
                 sources_used.append(r["url"])
     else:
@@ -176,14 +181,14 @@ def run_agent(
     report_resp = client.chat.completions.create(
         model=MODEL,
         temperature=0.4,
-        max_tokens=4096,
+        max_tokens=2500,
         messages=[
             {"role": "system", "content": REPORT_SYSTEM},
             {
                 "role": "user",
                 "content": (
                     f"Research question: {question}\n\n"
-                    f"Sources collected:\n{collected_context}"
+                    f"Sources collected:\n{collected_context[:MAX_CONTEXT_CHARS]}"
                 )
             }
         ]

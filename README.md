@@ -2,6 +2,8 @@
 
 An autonomous AI agent that plans its own web searches, reads the pages it finds, checks for gaps in what it has covered, and writes a structured research report. Powered by GPT-OSS 120B on Groq.
 
+Live demo: [web-research-agent.streamlit.app](https://web-research-agent-dc6c7ynzqbuydofskjww7j.streamlit.app)
+
 ---
 
 ## What it does
@@ -31,6 +33,7 @@ Report   → the LLM writes a structured markdown report with sources
 - **Live progress**: watch each step happen in real time in the UI
 - **Grounded reports**: summary, key findings, detailed analysis, and the source URLs used
 - **Fallback handling**: if a page can't be scraped, the search snippet is used instead
+- **Token budget control**: page text and total context are capped to stay within the LLM's rate limits
 - **Downloadable reports**: export any report as a `.md` file
 - **Free to run**: Groq free tier, and DuckDuckGo needs no API key
 
@@ -45,7 +48,9 @@ Report   → the LLM writes a structured markdown report with sources
 | Web scraping | BeautifulSoup + lxml |
 | Frontend | Streamlit |
 | Hosting | Streamlit Cloud |
-| Language | Python 3.10+ |
+| Language | Python 3.11 |
+
+Dependency versions are pinned in `requirements.txt`, so local and cloud runs use exactly the same libraries.
 
 ---
 
@@ -56,7 +61,7 @@ web-research-agent/
 ├── app.py              # Streamlit UI
 ├── agent.py            # Agent loop: plan → search → reflect → report
 ├── tools.py            # DuckDuckGo search and BeautifulSoup scraper
-├── requirements.txt
+├── requirements.txt    # Pinned dependency versions
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -73,10 +78,14 @@ git clone https://github.com/rahim-adnan/web-research-agent.git
 cd web-research-agent
 ```
 
-### 2. Install dependencies
+### 2. Create a virtual environment and install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # Mac/Linux
+
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Set up your API key
@@ -94,7 +103,7 @@ GROQ_API_KEY=your_key_here
 ### 4. Run
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Open [http://localhost:8501](http://localhost:8501) in your browser.
@@ -116,7 +125,7 @@ Open [http://localhost:8501](http://localhost:8501) in your browser.
 
 1. Push the repository to GitHub
 2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Connect your repository
+3. Connect your repository, and choose Python 3.11 under Advanced settings
 4. Add `GROQ_API_KEY` in the app's Secrets settings
 5. Deploy
 

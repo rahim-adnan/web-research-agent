@@ -1,6 +1,6 @@
 """
 app.py — Web Research Agent · Streamlit UI
-A production-grade AI research tool powered by LLaMA 3.3 + Groq.
+A production-grade AI research tool powered by GPT-OSS 120B + Groq.
 """
 
 import streamlit as st
@@ -382,7 +382,7 @@ st.markdown("""
         </div>
         <div class="status-dot">
             <div class="dot-live"></div>
-            LLaMA 3.3 · Online
+            GPT-OSS 120B · Online
         </div>
     </div>
 </div>
@@ -484,7 +484,7 @@ if run_button and question.strip():
         <div class="stat-chip">⏱ <strong>{elapsed}s</strong></div>
         <div class="stat-chip">🔍 Searches: <strong>{n_searches}</strong></div>
         <div class="stat-chip">📄 Pages read: <strong>{n_pages}</strong></div>
-        <div class="stat-chip">🤖 <strong>LLaMA 3.3 70B</strong></div>
+        <div class="stat-chip">🤖 <strong>GPT-OSS 120B</strong></div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -515,12 +515,12 @@ with st.expander("⚙️  How it works"):
     st.markdown("""
 The agent runs in **4 autonomous stages:**
 
-1. **Plan** — LLaMA 3.3 reads your question and picks the best 2–3 search queries
+1. **Plan** — GPT-OSS 120B reads your question and picks the best 2–3 search queries
 2. **Search & Scrape** — DuckDuckGo fetches results; BeautifulSoup extracts clean text
 3. **Reflect** — Agent self-evaluates and runs an extra search if coverage is thin
 4. **Report** — LLM synthesises all sources into a structured markdown report
 
-**Stack:** Python · Groq API · LLaMA 3.3 70B · DuckDuckGo · BeautifulSoup · Streamlit
+**Stack:** Python · Groq API · GPT-OSS 120B · DuckDuckGo · BeautifulSoup · Streamlit
 
 **Fully free** — no paid APIs or credit cards required.
     """)
@@ -530,6 +530,6 @@ st.markdown("""
 <div class="footer">
     Built by <a href="https://rahim-adnan.github.io" target="_blank">Adnan Rahim</a> &nbsp;·&nbsp;
     <a href="https://github.com/rahim-adnan/web-research-agent" target="_blank">GitHub</a> &nbsp;·&nbsp;
-    Powered by Groq + LLaMA 3.3
+    Powered by Groq + GPT-OSS 120B
 </div>
 """, unsafe_allow_html=True)
