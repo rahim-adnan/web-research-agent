@@ -2,7 +2,7 @@
 
 An autonomous AI agent that plans its own web searches, reads the pages it finds, checks for gaps in what it has covered, and writes a structured research report. Powered by GPT-OSS 120B on Groq.
 
-Live demo: [web-research-agent.streamlit.app](https://web-research-agent-dc6c7ynzqbuydofskjww7j.streamlit.app)
+Live demo: [adnan-research-agent.streamlit.app](https://adnan-research-agent.streamlit.app)
 
 ---
 
@@ -47,7 +47,7 @@ Report   → the LLM writes a structured markdown report with sources
 | Web search | DuckDuckGo (no key needed) |
 | Web scraping | BeautifulSoup + lxml |
 | Frontend | Streamlit |
-| Hosting | Streamlit Cloud |
+| Hosting | Streamlit Community Cloud |
 | Language | Python 3.11 |
 
 Dependency versions are pinned in `requirements.txt`, so local and cloud runs use exactly the same libraries.
@@ -119,23 +119,13 @@ Open [http://localhost:8501](http://localhost:8501) in your browser.
 
 ---
 
-## Deploy for free
-
-### Streamlit Cloud
+## Deploy your own copy (free, on Streamlit Cloud)
 
 1. Push the repository to GitHub
 2. Go to [share.streamlit.io](https://share.streamlit.io)
 3. Connect your repository, and choose Python 3.11 under Advanced settings
 4. Add `GROQ_API_KEY` in the app's Secrets settings
 5. Deploy
-
-### Render
-
-1. Push the repository to GitHub
-2. Create a new **Web Service** on [render.com](https://render.com)
-3. Build command: `pip install -r requirements.txt`
-4. Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-5. Add `GROQ_API_KEY` as an environment variable
 
 ---
 
