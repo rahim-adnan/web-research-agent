@@ -1,3 +1,14 @@
+"""
+agent.py: the brain of the Web Research Agent.
+
+Flow:
+  1. Plan    -> LLM decides what search queries to run
+  2. Search  -> DuckDuckGo search for each query
+  3. Scrape  -> Read each result page
+  4. Reflect -> LLM decides if more searches are needed
+  5. Report  -> LLM synthesises everything into a structured markdown report
+"""
+
 import os
 from groq import Groq
 from tools import search_web, scrape_page
