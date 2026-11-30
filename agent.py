@@ -1,14 +1,3 @@
-"""
-agent.py — The brain of the Web Research Agent.
-
-Flow:
-  1. Plan   → LLM decides what search queries to run
-  2. Search → DuckDuckGo search for each query
-  3. Scrape → Read each result page
-  4. Reflect → LLM decides if more searches are needed
-  5. Report  → LLM synthesises everything into a structured markdown report
-"""
-
 import os
 from groq import Groq
 from tools import search_web, scrape_page
@@ -18,7 +7,7 @@ from typing import Callable, Optional
 load_dotenv()
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-MODEL  = "llama-3.3-70b-versatile"
+MODEL  = "openai/gpt-oss-120b"
 
 # ── Prompts ──────────────────────────────────────────────────────────────────
 
@@ -176,7 +165,7 @@ def run_agent(
     report_resp = client.chat.completions.create(
         model=MODEL,
         temperature=0.4,
-        max_tokens=2048,
+        max_tokens=4096,
         messages=[
             {"role": "system", "content": REPORT_SYSTEM},
             {
